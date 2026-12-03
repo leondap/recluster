@@ -3,9 +3,10 @@ Type: Package
 Title: Ordination Methods for the Analysis of Beta-Diversity Indices
 Version: 3.4
 Date: 2026-01-25
-Depends: R (>= 4.0.0), ape
+Depends: R (>= 4.0.0)
 Imports:
     alphahull,
+    ape,
     sf,
     sp,
     vegan,
