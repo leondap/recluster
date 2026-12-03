@@ -86,7 +86,7 @@ plot(tree_bf, direction="downwards")
 or using betapart instead of former recluster.dist
 
 ```
-tree <- recluster.cons(dataisl, dist = function(x) beta.pair(x)$beta.sim)$cons
+tree_bf <- recluster.cons(dataisl, dist = function(x) beta.pair(x)$beta.sim)$cons
 plot(tree_bf, direction="downwards")
 ```
 
@@ -98,7 +98,7 @@ The function ‘recluster.boot’ allows bootstrapping of nodes in the original 
 
 ```
 boot <- recluster.boot(tree, dataisl, dist = function(x) beta.pair(x)$beta.sim)
-recluster.plot (tree_bf, boot_bf)
+recluster.plot (tree_bf, boot)
 ```
 
 <p align="center"><img src="https://github.com/leondap/images/blob/main/bootstrap.png?raw=true" alt="bootstrap"></p>
