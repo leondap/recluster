@@ -1,14 +1,15 @@
 Package: recluster
 Type: Package
 Title: Ordination Methods for the Analysis of Beta-Diversity Indices
-Version: 3.4
-Date: 2026-01-25
+Version: 3.5
+Date: 2026-12-03
 Depends: R (>= 4.0.0)
 Imports:
     alphahull,
     ape,
-    sf,
-    sp,
+    sf (>= 1.0-0),
+    lwgeom,
+    units,
     vegan,
     grDevices,
     graphics,
@@ -19,6 +20,8 @@ Imports:
     picante,
     cluster,
     plotrix
+Suggests:
+    betapart
 Authors@R: c(
     person(given = "Leonardo", family = "Dapporto",
            role = c("aut", "cre"),
@@ -41,4 +44,3 @@ LazyLoad: yes
 URL: https://github.com/leondap/recluster
 NeedsCompilation: no
 Encoding: UTF-8
-RoxygenNote: 7.2.3

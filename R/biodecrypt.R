@@ -5,11 +5,6 @@ biodecrypt <- function(mat, id, alpha = NULL, ratio = 2.5, buffer = 90,
 
   # buffer, distances (mindist) are expressed in kilometres; areas in km^2
 
-  if (!requireNamespace("lwgeom", quietly = TRUE)) {
-    stop("Package 'lwgeom' is required by biodecrypt to compute geodesic ",
-         "distances and areas. Please install it.")
-  }
-
   quiet <- function(expr) suppressWarnings(suppressMessages(expr))
 
   # ---- input checks ---------------------------------------------------------

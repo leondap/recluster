@@ -1,5 +1,5 @@
 
-recluster.test.dist <- function (mat1,mat2,member,perm=1000,elev=2)
+recluster.test.dist <- function (mat1,mat2,member,perm=1000,elev=2,plot=FALSE)
 {
 	test<-matrix(NA,perm,3)	
 	res<-NULL
@@ -19,7 +19,13 @@ recluster.test.dist <- function (mat1,mat2,member,perm=1000,elev=2)
 		test[i,2]<-(sum(dist(mat3$aggr[,1])^elev)/length(as.vector(dist(mat3$aggr[,1:2]))))/dist3
 		test[i,3]<-(sum(dist(mat3$aggr[,2])^elev)/length(as.vector(dist(mat3$aggr[,1:2]))))/dist5
 		}
-points(res$ratio,0,cex=1,col="red")
+if (plot) {
+	hist(test[,1], main="", xlab="Ratio of permuted configurations",
+	     xlim=range(c(test[,1], res$ratio), na.rm=TRUE))
+	points(res$ratio,0,cex=1.5,pch=19,col="red")
+	}
+res$permutations<-test
+colnames(res$permutations)<-c("ratio","ratioX","ratioY")
 res$test<-mean(test[,1]>=res$ratio)
 res$testX<-mean(test[,2]>=res$ratioX)
 res$testY<-mean(test[,3]>=res$ratioY)

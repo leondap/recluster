@@ -64,7 +64,7 @@ recluster.region <- function(mat, tr = 50, dist = "simpson", method = "ward.D2",
     warning("NAs produced in membership table for rows: ",
             paste(orig_names[bad_rows], collapse = ", "),
             ". Check rownames consistency and sampling.")
-        stop("NAs found in tab2 — aborting. See warning for problematic rows.")
+        stop("NAs found in tab2 - aborting. See warning for problematic rows.")
   }
 
 matrices <- array(NA_real_, dim = c(rows, rows, clusters),

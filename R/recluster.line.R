@@ -18,7 +18,7 @@ if (type=="maxd"){
         x2<-mat[res$second,1]
         y2<-mat[res$second,2]
         res$m<-(y2-y1)/(x2-x1)
-        res$q<-((x1*y1-x1*y2)/(x2-x1))-y1
+        res$q<-y1-res$m*x1
         }
     if (type=="points"){
         x1<-mat[X1,1]
@@ -28,7 +28,7 @@ if (type=="maxd"){
         res$first<-X1
         res$second<-X2
         res$m<-(y2-y1)/(x2-x1)
-        res$q<-((x1*y1-x1*y2)/(x2-x1))-y1
+        res$q<-y1-res$m*x1
     }
     if (type=="regression"){
         regr<-lm(mat[,X1]~mat[,X2])

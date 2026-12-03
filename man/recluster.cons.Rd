@@ -8,7 +8,7 @@ This function creates a series of trees by resampling the order of sites in the 
 }
 \usage{
 recluster.cons(mat, phylo = NULL, tr = 100, p = 0.5, 
-dist = "simpson", method = "average", blenghts=TRUE, select=FALSE)
+dist = "simpson", method = "average", blenghts=TRUE, select=FALSE, seed=NULL)
 }
 \arguments{
   \item{mat}{
@@ -40,6 +40,9 @@ A logical indicating if non-negative least squares branch lengths should be comp
 }
    \item{select}{
 A logical indicating if only trees having a fit higher than the median value in the least squares regression should be included in the consensus analysis.
+}
+\item{seed}{
+Optional integer passed to \code{set.seed} at the start of the function, to make the random re-orderings reproducible. If \code{NULL} (default) the current random number stream is used.
 }
 }
 \details{
