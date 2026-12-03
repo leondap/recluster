@@ -32,6 +32,8 @@
 * `biodecrypt()`: initial `alpha` values larger than 20 are accepted; empty hulls (e.g.
   outside `polygon`) give a warning; input checks added; warnings are no longer
   suppressed globally.
+* `biodecrypt()`: the `table` element is now a data frame, so that coordinates remain numeric
+  when `id` is character (previously `biodecrypt.plot()` could fail in this case).
 * `recluster.region()` now works with a `dist` object as input, and `members` is permuted
   together with the rows.
 * `recluster.line()` returned a wrong intercept `q` for `type = "maxd"` and `type = "points"`

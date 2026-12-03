@@ -255,7 +255,9 @@ biodecrypt <- function(mat, id, alpha = NULL, ratio = 2.5, buffer = 90,
   res$sympatry <- sympatry
   res$mindist <- mindist
   res$NUR <- if (n_unknown > 0) sum(id2_internal == 0) / n_unknown * 100 else NA
-  res$table <- cbind(mat, id2 = id2, id = id)
+  # data frame: coordinates stay numeric even when id is character
+  res$table <- data.frame(Long = mat[, 1], Lat = mat[, 2], id2 = id2, id = id,
+                          stringsAsFactors = FALSE)
   res$hulls <- hulls
   res$hullpl <- hullpl
   res$alphaused <- alphaused

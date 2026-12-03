@@ -136,7 +136,7 @@ Percentage of Non-attributed Unidentified Records.
 }
 \item{table}{
 Table with longitude, latitude, attributed id after the procedure (\code{id2}), and original id (\code{id}). 
-Duplicated records are removed, so this table can have fewer rows than \code{mat}.
+A data frame; duplicated records are removed, so this table can have fewer rows than \code{mat}.
 }
 \item{table_internal}{
 Internal numeric version of the result table. This is used for plotting and for handling non-consecutive 
