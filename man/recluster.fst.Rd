@@ -80,9 +80,11 @@ Whitlock M.C.
 Leonardo Dapporto
 }
 \examples{
+\dontshow{if (requireNamespace("betapart", quietly = TRUE)) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
 datavirtual<-data.frame(replicate(10,sample(0:1,30,rep=TRUE)))
-dist<-recluster.dist(datavirtual)
+dist<-betapart::beta.pair(datavirtual)$beta.sim
 population<-c(rep(1,20),rep(2,20),rep(3,20))
 recluster.fst(dist,population)
+\dontshow{\}) # examplesIf}
 }
 \keyword{differentiation}

@@ -26,8 +26,10 @@ Ecography (2013), 36:1070-1075.
 Leonardo Dapporto and Matteo Ramazzotti
 }
 \examples{
+\dontshow{if (requireNamespace("betapart", quietly = TRUE)) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
 data(datamod)
-simpdiss<- recluster.dist(datamod)
+simpdiss<- betapart::beta.pair(datamod)$beta.sim
 recluster.hist(simpdiss)
+\dontshow{\}) # examplesIf}
 }
 \keyword{ dissimilarity }

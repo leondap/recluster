@@ -25,8 +25,10 @@ J Biogeogr (2014), 41: 1639-1650.
 Leonardo Dapporto and Matteo Ramazzotti
 }
 \examples{
+\dontshow{if (requireNamespace("betapart", quietly = TRUE)) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
 data(datamod)
-simpdiss<- recluster.dist(datamod)
+simpdiss<- betapart::beta.pair(datamod)$beta.sim
 recluster.plot.matrix(simpdiss)
+\dontshow{\}) # examplesIf}
 }
 \keyword{ dissimilarity }

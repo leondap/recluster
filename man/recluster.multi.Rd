@@ -27,7 +27,13 @@ The number of trees to be included in the consensus.
 A numeric value between 0.5 and 1 giving the proportion for a clade to be represented in the consensus tree.
 }
   \item{dist}{
-One among the twelve beta-diversity indexes \code{"simpson" "sorensen" "nestedness" "beta3" "richness" "jaccard" "phylosor" "phylosort" "phylosorpd" "unifrac" "unifract" "unifractpd"}. Any custom binary dissimilarity can also be specified according to the syntax of designdist function of the vegan package.
+The dissimilarity index. Preferably a function that takes the site x species matrix and returns a 
+\code{dist} object, for example \code{function(x) betapart::beta.pair(x)$beta.sim} or 
+\code{function(x) vegan::vegdist(x, "bray")}. If the function has an argument named \code{phylo}, the tree 
+given in \code{phylo} is passed to it, e.g. \code{function(x, phylo) betapart::phylo.beta.pair(x, phylo)$phylo.beta.sor}. 
+The Simpson index is used by default. Giving the name of an index as a character string 
+(e.g. \code{"sorensen"}, or a \code{designdist} formula) is deprecated: it still works but issues a warning 
+(see \code{\link{recluster.dist}} for the equivalent functions).
 }
   \item{method}{
 Any clustering method allowed by hclust.

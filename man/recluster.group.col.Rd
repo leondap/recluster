@@ -37,12 +37,14 @@ J Biogeogr (2014), 41: 1639-1650.
 Leonardo Dapporto and Matteo Ramazzotti
 }
 \examples{
+\dontshow{if (requireNamespace("betapart", quietly = TRUE)) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
 data(datamod)
-sordiss<- recluster.dist(datamod,dist="sorensen")
+sordiss<- betapart::beta.pair(datamod)$beta.sor
 points<-cmdscale(sordiss)
 col<-recluster.col(points)
 group<-c(1,2,3,3,3,1,2,1,2)
 ncol<-recluster.group.col(col,group)
 recluster.plot.col(ncol$aggr)
+\dontshow{\}) # examplesIf}
 }
 \keyword{ cluster }

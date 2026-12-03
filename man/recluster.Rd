@@ -55,12 +55,13 @@ https://github.com/leondap/recluster
 }
 \keyword{ package }
 \examples{
+\dontshow{if (requireNamespace("betapart", quietly = TRUE)) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
 #load model data provided with the package 
 \dontrun{
 data(datamod)
 
 #explore zero and tied values in the data set
-simpdiss<- recluster.dist(datamod)
+simpdiss<- betapart::beta.pair(datamod)$beta.sim
 recluster.hist(simpdiss)
 
 #create and view unbiased consensus tree (100% rule)
@@ -86,13 +87,13 @@ multiboot<- recluster.multi(tree, datamod, tr=10, boot=50, levels=2, step=1)
 recluster.plot(tree,multiboot,low=1,high=2, direction="downwards")
 
 #project and plot a bi-dimensional plot in the RGB colour space
-sordiss<- recluster.dist(datamod,dist="sorensen")
+sordiss<- betapart::beta.pair(datamod)$beta.sor
 points<-cmdscale(sordiss)
 col<-recluster.col(points)
 recluster.plot.col(col)
 
 #inspect explained diversity for different cuts of a tree
-tree<-recluster.cons(datamod, dist="sorensen",tr=10, p=0.5)
+tree<-recluster.cons(datamod, dist = function(x) betapart::beta.pair(x)$beta.sor,tr=10, p=0.5)
 expl_div<-recluster.expl.diss(tree$cons,sordiss)
 expl_div
 
@@ -109,7 +110,7 @@ recluster.plot.sites.col(long, lat, ncol$all,text=TRUE)
 
 #Use recluster.region procedure on island butterflies
 data(dataisl)
-simpson<-recluster.dist(dataisl)
+simpson<-betapart::beta.pair(dataisl)$beta.sim
 turn_cl<-recluster.region(simpson,tr=10,rettree=TRUE)
 turn_cl
 
@@ -145,4 +146,5 @@ attribution<-biodecrypt(mat,id, clipToCoast="no")
 plot(mat,type="n")
 biodecrypt.plot(attribution)
 }
+\dontshow{\}) # examplesIf}
 }

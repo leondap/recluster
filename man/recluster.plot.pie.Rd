@@ -80,11 +80,12 @@ Lukhtanov V.L., Talavera G. & Vila, R. Integrative analyses unveil speciation li
 Leonardo Dapporto
 }
 \examples{
+\dontshow{if (requireNamespace("betapart", quietly = TRUE)) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
 # create a virtual dataset and a corresponding distance matrix
 lat<-runif(50,min=20,max=40)
 long<-runif(50,min=20,max=40)
 datavirtual<-data.frame(replicate(20,sample(0:1,50,rep=TRUE)))
-dist<-recluster.dist(datavirtual)
+dist<-betapart::beta.pair(datavirtual)$beta.sim
 
 # Make a plot using a custom distance
 recluster.plot.pie(long,lat,distance=dist,xlab="Longitude",ylab="Latitude")
@@ -113,5 +114,6 @@ continent<-rep(1,50)
 continent[which(long>25)]<-2
 recluster.plot.pie(long,lat,distance=dist,xlab="Longitude",ylab="Latitude", 
 areas=continent)
+\dontshow{\}) # examplesIf}
 }
 \keyword{ plot }

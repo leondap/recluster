@@ -40,13 +40,15 @@ Methods Ecol Evol (2014), 5, 834-843.
 Leonardo Dapporto
 }
 \examples{
+\dontshow{if (requireNamespace("betapart", quietly = TRUE)) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
 data(dataisl)
 #Compute bidimensional representation for islands
-pcoa<-cmdscale(recluster.dist(dataisl))
+pcoa<-cmdscale(betapart::beta.pair(dataisl)$beta.sim)
 plot (pcoa)
 #Compute the line
 lin<-recluster.line(pcoa)
 transf<-recluster.rotate(pcoa,m=lin$m,q=lin$q)
 plot(transf)
+\dontshow{\}) # examplesIf}
 }
 \keyword{configurations}

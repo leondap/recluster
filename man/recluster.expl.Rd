@@ -29,10 +29,12 @@ Science, 339:74-78.
 Leonardo Dapporto
 }
 \examples{
+\dontshow{if (requireNamespace("betapart", quietly = TRUE)) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
 data(datamod)
-sor_tree<- recluster.cons(datamod, dist="sorensen")
-sor_diss <- recluster.dist (datamod, dist="sorensen")
+sor_tree<- recluster.cons(datamod, dist = function(x) betapart::beta.pair(x)$beta.sor)
+sor_diss <- betapart::beta.pair(datamod)$beta.sor
 expl_diss <- recluster.expl.diss (sor_tree$cons,sor_diss)
 expl_diss 
+\dontshow{\}) # examplesIf}
 }
 \keyword{ cluster }

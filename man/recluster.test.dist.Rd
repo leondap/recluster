@@ -58,13 +58,15 @@ Methods Ecol Evol (2014), 5, 834-843.
 Leonardo Dapporto
 }
 \examples{
+\dontshow{if (requireNamespace("betapart", quietly = TRUE)) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
 data(dataisl)
 #Define groups of islands
 memb<-c(2,3,5,7,5,3,1,1,2,5,1,3,1,1,5,2,2,1,2,4,1,3,1,5,2,1,7,6,1,1,1) 
 #Compute bidimensional representation for elements
-pcoa<-cmdscale(recluster.dist(dataisl))
+pcoa<-cmdscale(betapart::beta.pair(dataisl)$beta.sim)
 bar<-aggregate(pcoa~memb,FUN="mean")[,2:3]
 # test if the variation has been significantly lost
 recluster.test.dist(pcoa,bar,memb,perm=100)
+\dontshow{\}) # examplesIf}
 }
 \keyword{ cluster }
