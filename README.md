@@ -83,6 +83,12 @@ To solve this problem, the recluster.cons function produces a series of trees af
 tree_bf <- recluster.cons (dataisl, p=0.5,method="average")$cons
 plot(tree_bf, direction="downwards")
 ```
+or using betapart instead of former recluster.dist
+
+```
+tree <- recluster.cons(dataisl, dist = function(x) beta.pair(x)$beta.sim)$cons
+plot(tree_bf, direction="downwards")
+```
 
 <p align="center"><img src="https://github.com/leondap/images/blob/main/consensus%20tree.png?raw=true" alt="consensus tree"></p>
 
