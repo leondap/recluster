@@ -83,10 +83,11 @@ To solve this problem, the recluster.cons function produces a series of trees af
 tree_bf <- recluster.cons (dataisl, p=0.5,method="average")$cons
 plot(tree_bf, direction="downwards")
 ```
-or using betapart instead of former recluster.dist
+or using betapart instead of former recluster.dist 
 
 ```
-tree_bf <- recluster.cons(dataisl, dist = function(x) beta.pair(x)$beta.sim)$cons
+simpson <- function(x) beta.pair(x)$beta.sim
+tree_bf <- recluster.cons(dataisl, dist = simpson)$cons
 plot(tree_bf, direction="downwards")
 ```
 
@@ -97,7 +98,7 @@ This tree is resistant to changing the order of the row and shows that the inter
 The function ‘recluster.boot’ allows bootstrapping of nodes in the original consensus tree by applying a user- defined number of consensus trees with user-defined numbers of sampled species (level = 1 means same number of the original matrix i.e species number x 1). 
 
 ```
-boot <- recluster.boot(tree, dataisl, dist = function(x) beta.pair(x)$beta.sim)
+boot <- recluster.boot(tree, dataisl, dist = simpson)
 recluster.plot (tree_bf, boot)
 ```
 
@@ -110,7 +111,7 @@ the ‘recluster.multi’ function to perform multiscale bootstrap analysis. Thi
 Try with a muliscale bootstrap with 10 levels starting for x1 to x10 level
 
 ```
-multiboot_bf <- recluster.multi (tree_bf, dataisl, tr=20, method="average", boot=100, levels=10, step=1)
+multiboot_bf <- recluster.multi (tree_bf, dataisl, tr=20, method="average", dist = simpson, boot=100, levels=10, step=1)
 ```
 
 The results can be inspected on the tree by indicating whatever pair of levels (1 and 10 in the example)
