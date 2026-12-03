@@ -97,7 +97,7 @@ This tree is resistant to changing the order of the row and shows that the inter
 The function ‘recluster.boot’ allows bootstrapping of nodes in the original consensus tree by applying a user- defined number of consensus trees with user-defined numbers of sampled species (level = 1 means same number of the original matrix i.e species number x 1). 
 
 ```
-boot_bf <- recluster.boot (tree_bf, dataisl, tr=20, method="average", boot=100, level=1)
+boot <- recluster.boot(tree, dataisl, dist = function(x) beta.pair(x)$beta.sim)
 recluster.plot (tree_bf, boot_bf)
 ```
 
