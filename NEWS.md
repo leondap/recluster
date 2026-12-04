@@ -54,5 +54,7 @@
 
 ## Documentation
 
+* New vignette, "Analysing beta-diversity patterns and cryptic taxa with recluster"
+  (`vignette("recluster")`), based on the README.
 * Help pages of the `biodecrypt` family updated with units; help pages and examples
   updated to use 'betapart'; README updated.

@@ -21,7 +21,10 @@ Imports:
     cluster,
     plotrix
 Suggests:
-    betapart
+    betapart,
+    knitr,
+    rmarkdown
+VignetteBuilder: knitr
 Authors@R: c(
     person(given = "Leonardo", family = "Dapporto",
            role = c("aut", "cre"),
