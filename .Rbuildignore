@@ -3,3 +3,6 @@
 ^logo\.png$
 ^\.Rhistory$
 ^cran-comments\.md$
+^git$
+^vignettes/recluster\.Rmd\.orig$
+^vignettes/precompute\.R$
