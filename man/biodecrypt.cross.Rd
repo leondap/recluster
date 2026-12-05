@@ -117,19 +117,23 @@ mat <- rbind(
 id <- c(rep(1, 20), rep(2, 20))
 id[sample(seq_len(40))[1:10]] <- 0
 
-cross <- biodecrypt.cross(mat, id)
+# 5-fold cross-validation (the default is runs = 10)
+cross <- biodecrypt.cross(mat, id, runs = 5)
 
 plot(mat, type = "n")
 biodecrypt.plot(cross)
 
+\donttest{
+# the same with character identifiers
 id_char <- as.character(id)
 id_char[id == 1] <- "pippo"
 id_char[id == 2] <- "minnie"
 
-cross_char <- biodecrypt.cross(mat, id_char)
+cross_char <- biodecrypt.cross(mat, id_char, runs = 5)
 
 plot(mat, type = "n")
 biodecrypt.plot(cross_char)
+}
 }
 \keyword{record attribution}
 \keyword{cross-validation}
