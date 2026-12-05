@@ -18,6 +18,7 @@ vignette: >
 
 ```{r setup, include = FALSE}
 knitr::opts_chunk$set(
+  error = FALSE,
   collapse = TRUE,
   comment = "#>",
   fig.path = "fig-",
@@ -392,7 +393,7 @@ After the construction of the alpha hulls, `biodecrypt()` attempts the attributi
 unidentified records to the most likely unit. For this aim, it also requires a buffer
 and a ratio value (explained below). **All distances, including the buffer, are
 expressed in kilometres, and hull areas in square kilometres** (in recluster versions
-up to 3.4 the buffer of `biodecrypt()` was expressed in metres). Based on hull
+up to 3.5 the buffer of `biodecrypt()` was expressed in metres). Based on hull
 geometry and their relative position, each unidentified record can be (a) inside more
 than one hull, (b) inside a single hull, or (c) outside all hulls. The three cases are
 treated separately and refer to the figure below, which represents an example of the

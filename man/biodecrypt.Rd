@@ -43,7 +43,7 @@ Default is \code{2.5}.
   \item{buffer}{
 Distance buffer from hulls, in \bold{kilometres}. Records are not attributed if the relevant alternative 
 hull is within this distance. Default is \code{90} (90 km). Use \code{buffer = 0} to disable it. 
-Note that in versions of \pkg{recluster} up to 3.4 \code{buffer} was expressed in metres in \code{biodecrypt} 
+Note that in versions of \pkg{recluster} up to 3.5 \code{buffer} was expressed in metres in \code{biodecrypt} 
 (default \code{90000}): old scripts should divide their values by 1000.
 }
   \item{polygon}{

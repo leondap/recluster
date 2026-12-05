@@ -1,15 +1,21 @@
-# recluster 3.5
+# recluster 3.6
 
 ## Breaking changes
 
 * `biodecrypt()`: `buffer` is now expressed in **kilometres** (default `90`, i.e. 90 km).
-  In previous versions it was expressed in metres (default `90000`): divide old values by 1000.
+  In previous versions (up to 3.5) it was expressed in metres (default `90000`): divide old values by 1000.
   The defaults of `biodecrypt.cross()` (`90`) and `biodecrypt.wrap()` (`0`-`160`) are now
   consistent with this unit.
 * `biodecrypt()`: `mindist` is returned in km, `areas` and `intersections` in km^2
   (see the new `units` element of the output).
 * `recluster.boot()` now uses the `method` argument for the bootstrap trees
   (previously it was ignored and `"average"` was always used).
+
+## New features
+
+* The `biodecrypt` family now uses 'sf' for all spatial operations; new argument `crs_area`
+  in `biodecrypt()` to compute areas and overlaps in a chosen (e.g. equal-area) projection.
+* `recluster.cons()` gains a `seed` argument for reproducible random re-orderings.
 
 ## Deprecations
 
